@@ -41,8 +41,8 @@ def full_adder(a, b, cin):
     
 def four_bit_adder (a,b,cin):
     num = 0
-    for i in range (4): # the length of the number whic is 4 bits
-        results = full_adder(bit_extractor(a,i),bit_extractor(b,i),cin)
+    for i in range (8): # the length of the number whic is 4 bits,,  we do a 8 for 8 bits and 4 for 4 bits what do i do do i keep it as is or case oriented
+        results = full_adder(a[i], b[i], cin)
         cin = results[1]
         if results[0] == True: # if there is carry
             num = num | (1 << i) # toggles a bit deppending if its
@@ -50,18 +50,25 @@ def four_bit_adder (a,b,cin):
 
 def eight_bit_adder (a, b, cin):
     num = 0
-    for i in range (8):
-        results = four_bit_adder(bit_extractor(a,i),bit_extractor(b,i),cin)
+    for i in range (2):
+        results = four_bit_adder(a, b, cin)
         cin = results[1]
         if results[0] == True:
             num = num | (1 << i) # toggles a bit deppending if its
     return num, cin # sum, carry
 
 
+
+a = (0,0,1,0) # number 4
+b = (0,0,1,0) # number 8
+c = (0,0,0,0,1,1,0,0) # number 48
+d = (1,1,0,0,1,0,0,0) # number 19
+
 num = 8
-print(num.bit_length())
+# print(num.bit_length())
 
-print(four_bit_adder (2, 10, 0)[0])
+print(four_bit_adder (c, d, 0)[0])
 
-print (eight_bit_adder (100, 20,0)[0])
+#print (eight_bit_adder (c ,d ,0)[0])
+
 
